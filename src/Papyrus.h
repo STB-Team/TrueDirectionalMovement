@@ -13,6 +13,7 @@ namespace Papyrus
 	class TrueDirectionalMovement
 	{
 	public:
+		static void ReadSettings(RE::StaticFunctionTag*);
 		static bool GetDirectionalMovementState(RE::StaticFunctionTag*);
 		static bool GetTargetLockState(RE::StaticFunctionTag*);
 		static RE::Actor* GetCurrentTarget(RE::StaticFunctionTag*);

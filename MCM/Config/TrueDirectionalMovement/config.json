@@ -1,6 +1,6 @@
 {
     "modName": "TrueDirectionalMovement",
-    "displayName": "True Directional Movement",
+    "displayName": "TDM",
     "minMcmVersion": 11,
     "cursorFillMode": "topToBottom",
     "pages": [{                         

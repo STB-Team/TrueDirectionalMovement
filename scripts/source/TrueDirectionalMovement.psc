@@ -1,5 +1,6 @@
 ScriptName TrueDirectionalMovement Hidden
 
+Function ReadSettings() global native
 bool Function GetDirectionalMovementState() global native
 bool Function GetTargetLockState() global native
 Actor Function GetCurrentTarget() global native

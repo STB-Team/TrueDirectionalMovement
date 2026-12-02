@@ -2167,6 +2167,10 @@ bool DirectionalMovementHandler::SetDesiredAngleToMagnetismTarget()
 		if (IsActorValidTarget(actor)) {
 			auto actorPosition = actor->GetPosition();
 			auto distance = actorPosition.GetDistance(playerPosition);
+			// При блокировании доворачиваемся только к противнику, который атакует.
+			if (bIsBlocking && !actor->IsAttacking()) {
+				continue;
+			}
 			if (distance < _meleeMagnetismRange)
 			{
 				RE::NiPoint2 directionToTarget = RE::NiPoint2(-(actorPosition.x - playerPosition.x), actorPosition.y - playerPosition.y);

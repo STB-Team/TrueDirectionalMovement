@@ -18,6 +18,11 @@ namespace Papyrus
 		return true;
 	}
 
+	void TrueDirectionalMovement::ReadSettings(RE::StaticFunctionTag*)
+	{
+		Settings::ReadSettings();
+	}
+
     bool TrueDirectionalMovement::GetDirectionalMovementState(RE::StaticFunctionTag*)
 	{
 	    return DirectionalMovementHandler::GetSingleton()->IsFreeCamera();
@@ -66,6 +71,7 @@ namespace Papyrus
 
     bool TrueDirectionalMovement::Register(RE::BSScript::IVirtualMachine* a_vm)
 	{
+		a_vm->RegisterFunction("ReadSettings", "TrueDirectionalMovement", ReadSettings);
 		a_vm->RegisterFunction("GetDirectionalMovementState", "TrueDirectionalMovement", GetDirectionalMovementState);
 		a_vm->RegisterFunction("GetTargetLockState", "TrueDirectionalMovement", GetTargetLockState);
 		a_vm->RegisterFunction("GetCurrentTarget", "TrueDirectionalMovement", GetCurrentTarget);
