@@ -5,5 +5,9 @@ $strings = @('czech', 'english', 'french', 'german', 'italian', 'japanese', 'pol
 
 ForEach ($string in $strings)
 {
-    Copy-Item "TrueDirectionalMovement_english.txt" -Destination "$outDir\TrueDirectionalMovement_$string.txt"
+    $source = "TrueDirectionalMovement_$string.txt"
+    if (-not (Test-Path -LiteralPath $source)) {
+        $source = "TrueDirectionalMovement_english.txt"
+    }
+    Copy-Item -LiteralPath $source -Destination "$outDir\TrueDirectionalMovement_$string.txt"
 }
